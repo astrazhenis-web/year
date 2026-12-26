@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С Новым 2027 годом! От Алпамыса и Neiron Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;padding:32px 16px;background:#0e2a5c;color:#1b2745;font:18px/1.7 Nunito,system-ui,sans-serif}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-20px;color:#fff;font-style:normal;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+header{text-align:center;color:#fff;margin-bottom:24px}
+h1{font:400 clamp(36px,9vw,64px)/1.2 Lobster,cursive}
+main{position:relative;max-width:640px;margin:auto;background:#fffdf8;padding:clamp(24px,6vw,52px);border-radius:6px;border-top:12px solid #c92a3a;box-shadow:0 18px 40px #0006}
+p{margin-bottom:16px}
+.to{font:400 28px Lobster,cursive;color:#c92a3a}
+.sign{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:28px;font-weight:700}
+.sign span{font:400 26px Lobster,cursive;color:#0e2a5c;display:block}
+button{display:block;margin:28px auto 0;padding:14px 28px;border:0;border-radius:40px;background:#c92a3a;color:#fff;font:700 18px Nunito,sans-serif;cursor:pointer}
+#wish{text-align:center;margin:18px 0 0;font-weight:700;color:#c92a3a;min-height:1.7em}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<header>
+  <h1>С Новым 2027 годом!</h1>
+  <div>🎄 Письмо родителям 🎄</div>
+</header>
+<main>
+  <p class="to">Дорогие мама и папа!</p>
+  <p>Поздравляю вас с Новым годом! Спасибо за вашу любовь, заботу и за то, что всегда верите в меня и поддерживаете во всём.</p>
+  <p>Благодаря вам я учусь новому в Neiron Academy, пробую, ошибаюсь и пробую снова. Я хочу, чтобы в новом году вы ещё больше гордились мной.</p>
+  <p>Пусть в нашем доме всегда будут тепло, смех и уют. Желаю вам крепкого здоровья, радости и исполнения желаний!</p>
+  <p>А мы вместе с Neiron Academy желаем счастья всем: каждой семье, каждому ребёнку и каждому родителю. Пусть 2027 год будет добрым и светлым!</p>
+  <div class="sign">
+    <div>С любовью, ваш сын<span>Алпамыс</span></div>
+    <div>С наилучшими пожеланиями<span>Neiron Academy</span></div>
+  </div>
+  <button type="button" id="btn">Получить пожелание 🎁</button>
+  <p id="wish" aria-live="polite"></p>
+</main>
+<script>
+const snow=document.querySelector('.snow');
+for(let i=0;i<35;i++){
+  const f=document.createElement('i');
+  f.textContent='❄';
+  f.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*16}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;
+  snow.appendChild(f);
+}
+const wishes=['Здоровья всей семье!','Пусть дома всегда будет тепло!','Счастья и улыбок каждый день!','Пусть все мечты сбудутся!','Мира и благополучия!'];
+let n=0;
+document.getElementById('btn').onclick=()=>{
+  document.getElementById('wish').textContent=wishes[n++%wishes.length];
+};
+</script>
+</body>
+</html>
